@@ -1,9 +1,25 @@
 /*
  * Crosswind — DN3008 Generative Art, modified by Yandong Li, 2026.
- * 144 boids now leave 0.7–1.5 px petrol and iron-red trails on warm paper.
- * Two winding flight paths and a 210-step head start show the flock in motion
- * from the first frame. Short hatches register turns like marks on an etching.
- * S, A and C emphasise one flocking rule. Hold the pointer to bend the flight.
+ *
+ * The original scattered 100 boids across the canvas and wrapped them at
+ * its edges. Crosswind starts 144 boids along two crossing splines. The
+ * lanes fan out along the curves and leave open paper around the ink
+ * ribbons. Each boid re-enters near the start of its spline.
+ *
+ * The separation radius drops from 100 to 19 px, and alignment and cohesion
+ * now use a 44 px radius in place of 50 px. Each neighbouring pair is checked
+ * once to update both boids' steering data before either moves. All three
+ * forces act together. S, A and C give extra weight to separation,
+ * alignment, and cohesion, respectively.
+ *
+ * The original green and blue steering marks become 0.7–1.5 px teal and
+ * iron-red trails on grainy ivory. The trails join successive positions,
+ * with short etching-like hatches that lengthen on sharper turns. A 210-step
+ * warm-up makes the flight paths visible from the first frame. The ink layer
+ * loses 2.5% opacity every 12 steps so fresh trajectories stay legible.
+ *
+ * Hold or drag to attract the flock. Press R to reset the seeded flight or
+ * P to save crosswind.png.
  */
 
 const FLOCK_SIZE = 144;

@@ -1,8 +1,25 @@
 /*
  * Quiet Orbits — based on Ashley Hi's Nested Worlds, DN3008 Generative Art, 2026.
- * The radius ratio now breathes from 0.36 to 0.40. Unequal children and alternating
- * turns open gaps between the four branches. Engraved moons and a 120-division
- * rim give the eye a way to follow the slow rotation down to the smallest rings.
+ *
+ * The original placed four equal circles tangent to the inside of each
+ * parent. The new recursion uses the same placement with four size multipliers
+ * of 1.10, 0.77, 1.00, and 0.87. The animated base radius ratio drops from
+ * 0.43–0.48 to 0.36–0.40. The smaller rings and alternating branch twists
+ * open gaps between the clusters as the main branches rotate.
+ *
+ * The outer radius drops from 330 to 305 px to make room for a fixed,
+ * 120-tick rim. The animated hue sweep gives way to fixed teal-to-rose
+ * inks, with stroke widths tapering from 1.5 to 0.65 px (formerly 2.2 to
+ * 0.45 px). Inset arcs and hatched moons mark the first three levels.
+ * Together with the grainy backdrop, they evoke an engraved lunar chart.
+ *
+ * Rotation now uses elapsed time, with the main branches turning at
+ * 0.026 radians per second. Rings at the same depth are drawn as one path
+ * to reduce the number of canvas strokes at higher recursion settings.
+ *
+ * Move vertically to set the recursion depth from 2 to 6 (default 5).
+ * Drag sideways to set the base radius ratio from 0.30 to 0.46. Release
+ * to resume the automatic pulse. Press S to save quiet-orbits.png.
  */
 
 const PLATE_RADIUS = 305;

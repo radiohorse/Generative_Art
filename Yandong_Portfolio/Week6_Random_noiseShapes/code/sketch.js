@@ -1,8 +1,24 @@
 /*
  * Quiet Noise | After Ashley Hi's Noise Shapes, DN3008 Generative Art, 2026.
- * Folded the three cosine clouds into 64 tidal contours on a 760 px square.
- * Taking the smallest of three grain offsets keeps the ridges crisp as silt drifts below.
- * A stippled rose moon gives the eye a still point. Drag to bend the tide, then release.
+ *
+ * The original drew a 26 px cosine wave as point clouds in three positions.
+ * The canvas grows from 512 × 512 to 760 × 760 px, and 64 phase-shifted
+ * contours fold those clouds into a single tide. Brighter teal ridges and
+ * a narrow rose band make the folds easier to follow.
+ *
+ * The original minimum of three random samples biased points to the left.
+ * It now biases the vertical offset toward each contour. Most grains use
+ * a range of up to 1.7 px on either side, with a 22% chance of a wider
+ * 13 px range for loose silt.
+ *
+ * Setup now uses seed 12 to prepare the grains and 110-segment profiles
+ * once. The wave advances by elapsed time at a target of 30 fps,
+ * and each grain moves with its contour. A stippled rose moon replaces the
+ * five pink clusters and gives the moving tide a fixed point of reference.
+ *
+ * Drag with a mouse or finger to lift or lower the tide. The bend tapers
+ * away from the pointer and eases back to zero after release. Press S to
+ * save quiet-noise.png.
  */
 
 const contourCount = 64;
